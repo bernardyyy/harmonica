@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harmonica Labs — Background Generator</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 248'%3E%3Ccircle fill='%23F47B38' cx='85.37' cy='216.7' r='30.98'/%3E%3Cellipse fill='%23F47B38' cx='31.02' cy='123.84' rx='31.02' ry='55.66'/%3E%3Cellipse fill='%23F47B38' cx='139.73' cy='123.84' rx='31.02' ry='55.66'/%3E%3Cellipse fill='%23F47B38' cx='243.33' cy='123.84' rx='31.02' ry='55.66'/%3E%3Ccircle fill='%23F47B38' cx='189.73' cy='216.7' r='30.98'/%3E%3Ccircle fill='%23F47B38' cx='85.37' cy='30.98' r='30.98'/%3E%3Ccircle fill='%23F47B38' cx='189.73' cy='30.98' r='30.98'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 248'%3E%3Ccircle fill='%23FF850F' cx='85.37' cy='216.7' r='30.98'/%3E%3Cellipse fill='%23FF850F' cx='31.02' cy='123.84' rx='31.02' ry='55.66'/%3E%3Cellipse fill='%23FF850F' cx='139.73' cy='123.84' rx='31.02' ry='55.66'/%3E%3Cellipse fill='%23FF850F' cx='243.33' cy='123.84' rx='31.02' ry='55.66'/%3E%3Ccircle fill='%23FF850F' cx='189.73' cy='216.7' r='30.98'/%3E%3Ccircle fill='%23FF850F' cx='85.37' cy='30.98' r='30.98'/%3E%3Ccircle fill='%23FF850F' cx='189.73' cy='30.98' r='30.98'/%3E%3C/svg%3E">
 <style>
   @font-face {
     font-family: 'GalGothic';
@@ -23,7 +23,7 @@
     --ink-dim:    #1C1712B3;
     --ink-faint:  #1C171266;
     --line:       #1C17120F;
-    --accent:     #F47B38;
+    --accent:     #FF850F;
     --sidebar-w: 292px;
     --radius:    20px;
     --radius-sm: 14px;
@@ -427,7 +427,7 @@
   <div class="header">
     <div class="logo-wrap" style="flex-direction:column; align-items:flex-start; gap:4px;">
       <div class="logo-icon">
-        <svg viewBox="0 0 1710.26 247.68" xmlns="http://www.w3.org/2000/svg" fill="#F47B38">
+        <svg viewBox="0 0 1710.26 247.68" xmlns="http://www.w3.org/2000/svg" fill="#FF850F">
           <circle cx="85.37" cy="216.7" r="30.98"/>
           <ellipse cx="31.02" cy="123.84" rx="31.02" ry="55.66"/>
           <ellipse cx="139.73" cy="123.84" rx="31.02" ry="55.66"/>
@@ -453,18 +453,10 @@
   <div class="panel">
     <div class="panel-title">Format</div>
     <div class="preset-tabs preset-tabs-4">
-      <button class="preset-tab" data-preset="stories" onclick="setPreset('stories')">
-        Stories<span class="preset-dim">1080 × 1920</span>
-      </button>
-      <button class="preset-tab" data-preset="landscape" onclick="setPreset('landscape')">
-        Landscape<span class="preset-dim">1920 × 1080</span>
-      </button>
-      <button class="preset-tab" data-preset="portrait" onclick="setPreset('portrait')">
-        Portrait<span class="preset-dim">1080 × 1350</span>
-      </button>
-      <button class="preset-tab" data-preset="custom" onclick="setPreset('custom')">
-        Custom<span class="preset-dim" id="custom-dim">— × —</span>
-      </button>
+      <button class="preset-tab" data-preset="stories" onclick="setPreset('stories')">Stories</button>
+      <button class="preset-tab" data-preset="landscape" onclick="setPreset('landscape')">Landscape</button>
+      <button class="preset-tab" data-preset="portrait" onclick="setPreset('portrait')">Portrait</button>
+      <button class="preset-tab" data-preset="custom" onclick="setPreset('custom')">Custom</button>
     </div>
     <div class="custom-size-row" id="custom-size-row" style="display:none">
       <input type="number" id="custom-w" min="32" max="6000" value="1600" oninput="setCustomSize()">
@@ -511,13 +503,14 @@
 
 <script>
 const PALETTE = [
-  { hex: '#F47B38', name: 'Orange' },
-  { hex: '#F0A030', name: 'Amber' },
-  { hex: '#F4C040', name: 'Gold' },
-  { hex: '#F7D472', name: 'Pale' },
-  { hex: '#5C4215', name: 'Brown' },
-  { hex: '#252525', name: 'Dark' },
-  { hex: '#FFF8ED', name: 'Cream' },
+  { hex: '#FF850F', name: 'Orange' },
+  { hex: '#FFA500', name: 'Golden' },
+  { hex: '#FFBD3F', name: 'Sunlight' },
+  { hex: '#FFD37E', name: 'Honey' },
+  { hex: '#FFE3A9', name: 'Cream' },
+  { hex: '#7A5010', name: 'Umber' },
+  { hex: '#262625', name: 'Off-Black' },
+  { hex: '#FEFAF4', name: 'Off-White' },
   { hex: '#FFFFFF', name: 'White' },
 ];
 
@@ -549,12 +542,12 @@ function getGrainTile() {
 
 let state = {
   preset: 'landscape',
-  bgColor: '#F47B38',
+  bgColor: '#FF850F',
   grain: 0,
   circles: [
     { id: 1, x: 0.22, y: 0.28, r: 0.38, color: '#FFFFFF', blur: 0.14, opacity: 0.85, mode: 'fill', strokeW: 0.02 },
-    { id: 2, x: 0.78, y: 0.68, r: 0.30, color: '#F7D472', blur: 0.10, opacity: 0.75, mode: 'fill', strokeW: 0.02 },
-    { id: 3, x: 0.55, y: 0.15, r: 0.22, color: '#F4C040', blur: 0.12, opacity: 0.65, mode: 'fill', strokeW: 0.02 },
+    { id: 2, x: 0.78, y: 0.68, r: 0.30, color: '#FFD37E', blur: 0.10, opacity: 0.75, mode: 'fill', strokeW: 0.02 },
+    { id: 3, x: 0.55, y: 0.15, r: 0.22, color: '#FFBD3F', blur: 0.12, opacity: 0.65, mode: 'fill', strokeW: 0.02 },
   ],
   nextId: 4,
   selectedCircle: null,
@@ -729,8 +722,7 @@ canvas.addEventListener('mousedown', e => {
     canvas.classList.add('dragging');
     render(); renderUI(); startOverlay();
   } else {
-    state.selectedCircle = null;
-    render(); renderUI(); stopOverlay();
+    addCircleAt(x, y);
   }
 });
 
@@ -738,6 +730,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     state.selectedCircle = null;
     render(); renderUI(); stopOverlay();
+  }
+  if ((e.key === 'Backspace' || e.key === 'Delete') && state.selectedCircle !== null) {
+    const tag = document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    removeCircle(state.selectedCircle);
   }
 });
 
@@ -944,8 +941,6 @@ function renderUI() {
   });
   const row = document.getElementById('custom-size-row');
   row.style.display = state.preset === 'custom' ? 'flex' : 'none';
-  document.getElementById('custom-dim').textContent =
-    `${PRESETS.custom.w} × ${PRESETS.custom.h}`;
 }
 
 // ── ACTIONS ──
@@ -961,7 +956,6 @@ function setCustomSize() {
   const h = Math.max(32, Math.min(6000, parseInt(document.getElementById('custom-h').value) || 1));
   PRESETS.custom.w = w;
   PRESETS.custom.h = h;
-  document.getElementById('custom-dim').textContent = `${w} × ${h}`;
   if (state.preset === 'custom') { resizeCanvas(); render(); }
 }
 
@@ -974,7 +968,7 @@ function randomize() {
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
   // Random background from dark/mid palette
-  const bgChoices = ['#F47B38','#F0A030','#5C4215','#252525','#F4C040','#FFF8ED'];
+  const bgChoices = ['#FF850F','#FFA500','#7A5010','#262625','#FFBD3F','#FEFAF4'];
   state.bgColor = pick(bgChoices);
 
   // 3–7 circles
